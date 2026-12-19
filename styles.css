@@ -217,3 +217,8 @@ footer .fine{grid-column:1/-1;border-top:1px solid #2E4A3D;padding-top:18px;marg
   nav.main ul{flex-direction:column;gap:12px}
   header.site .wrap{position:relative}
 }
+
+/* Portal screenshot */
+.shot{margin:40px 0 0}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--rule);box-shadow:0 18px 40px -28px rgba(21,42,33,.45)}
+.shot figcaption{font-size:.88rem;color:var(--slate);margin-top:10px}
