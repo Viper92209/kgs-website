@@ -15,7 +15,8 @@
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:17px;line-height:1.6}
-a{color:var(--evergreen)}
+a{color:var(--evergreen);text-underline-offset:.22em;text-decoration-thickness:1px}
+a[href^="mailto:"]{text-decoration-skip-ink:none}
 a:focus-visible,button:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
 h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--ink);line-height:1.2;margin:0}
@@ -31,11 +32,11 @@ p{margin:0 0 1em;max-width:66ch}
 .topbar a:hover{text-decoration:underline}
 header.site{border-bottom:1px solid var(--rule);background:var(--paper);position:sticky;top:0;z-index:10}
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:16px;padding-bottom:16px}
-.brand{text-decoration:none;color:var(--ink);line-height:1.15}
+.brand{text-decoration:none;color:var(--ink);line-height:1.15;white-space:nowrap;flex:none}
 .brand strong{font-family:var(--serif);font-weight:700;font-size:1.3rem;display:block}
 .brand span{font-size:.82rem;color:var(--slate)}
-nav.main ul{list-style:none;margin:0;padding:0;display:flex;gap:22px;flex-wrap:wrap}
-nav.main a{text-decoration:none;color:var(--ink);font-weight:500;font-size:.95rem}
+nav.main ul{list-style:none;margin:0;padding:0;display:flex;gap:20px;flex-wrap:nowrap;white-space:nowrap}
+nav.main a{text-decoration:none;color:var(--ink);font-weight:500;font-size:.92rem}
 nav.main a:hover,nav.main a[aria-current]{color:var(--evergreen);text-decoration:underline;text-underline-offset:6px}
 .menu-toggle{display:none;background:none;border:1px solid var(--rule);padding:8px 12px;font:inherit;cursor:pointer}
 
@@ -140,11 +141,11 @@ footer .fine{grid-column:1/-1;border-top:1px solid #2E4A3D;padding-top:18px;marg
   .promises,.quotes,.steps{grid-template-columns:1fr}
   .areas{grid-template-columns:1fr 1fr}
   footer .wrap{grid-template-columns:1fr}
-  .menu-toggle{display:block}
-  nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:1px solid var(--rule);padding:12px 24px 20px}
-  nav.main.open{display:block}
-  nav.main ul{flex-direction:column;gap:12px}
-  header.site .wrap{position:relative}
+  
+  
+  
+  
+  
 }
 @media (max-width:560px){
   .areas{grid-template-columns:1fr}
@@ -207,3 +208,12 @@ footer .fine{grid-column:1/-1;border-top:1px solid #2E4A3D;padding-top:18px;marg
 .inquiry input,.inquiry textarea{font:inherit;font-size:16px;padding:12px;border:1px solid #AEB5AE;background:#fff;color:var(--ink)}
 .inquiry input:focus,.inquiry textarea:focus{outline:3px solid var(--brass);outline-offset:1px;border-color:var(--evergreen)}
 .inquiry button{margin-top:16px;justify-self:start;cursor:pointer;font:inherit;font-weight:600}
+
+/* Navigation collapses to a menu button below 1100px so it never wraps */
+@media (max-width:1100px){
+  .menu-toggle{display:block}
+  nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:1px solid var(--rule);padding:12px 24px 20px}
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:12px}
+  header.site .wrap{position:relative}
+}
