@@ -3,6 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-B053WNCRDL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-B053WNCRDL');
+</script>
 <title>Kimberly Greenway Services | Georgia Process Server for Law Firms</title>
 <meta name="claude:search" content="Draft website for Kimberly Greenway Services, a Georgia process serving company for law firms and paralegals. Pages cover services and pricing, Georgia service rules, and a page for out-of-state process servers. A professional law-firm style site in evergreen, stone and brass with Caslon headlines.">
 <meta name="description" content="Georgia process serving for paralegals and law firms. Court appointed in 12 metro Atlanta counties and the Georgia State-wide Business Court. Updates at every step, affidavits returned promptly. Serving Georgia since 2010.">
@@ -22,7 +30,7 @@
   "memberOf": ["National Association of Professional Process Servers","Georgia Association of Professional Process Servers","Florida Association of Professional Process Servers"]
 }
 </script>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=2027">
 </head>
 <body>
 
@@ -226,6 +234,15 @@
       b.setAttribute('aria-expanded',open?'true':'false');
     });
   })();
+</script>
+<script>
+  /* Count email and phone clicks in Google Analytics */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="mailto:"],a[href^="tel:"]');
+    if(!a||typeof gtag!=='function')return;
+    var isTel=a.getAttribute('href').indexOf('tel:')===0;
+    gtag('event',isTel?'phone_click':'email_click',{link_text:(a.textContent||'').trim().slice(0,60),page_path:location.pathname});
+  });
 </script>
 </body>
 </html>
